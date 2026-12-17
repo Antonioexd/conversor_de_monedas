@@ -6,8 +6,17 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 
 public class ConsultaInfoMoneda {
+    // La API key se lee de la variable de entorno EXCHANGE_RATE_API_KEY
+    // para no guardarla en el código fuente.
+    private static final String API_KEY = System.getenv("EXCHANGE_RATE_API_KEY");
+
     public Conversor buscaMoneda(String denominacionBase){
-        URI direccion = URI.create("https://v6.exchangerate-api.com/v6/b567e9d7a6af531af245c9c3/latest/"+denominacionBase);
+        if (API_KEY == null || API_KEY.isBlank()) {
+            throw new IllegalStateException(
+                    "Falta la variable de entorno EXCHANGE_RATE_API_KEY. " +
+                    "Consigue una key gratis en https://www.exchangerate-api.com");
+        }
+        URI direccion = URI.create("https://v6.exchangerate-api.com/v6/" + API_KEY + "/latest/" + denominacionBase);
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(direccion)

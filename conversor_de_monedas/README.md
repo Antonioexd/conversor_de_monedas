@@ -8,8 +8,24 @@ Este proyecto consiste en un programa de JAVA, se trata de un conversor de moned
 
 ## Requisitos
 
-- Java 8 o superior.
+- Java 11 o superior (usa `java.net.http.HttpClient`).
+- [Gson 2.10.1](https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar).
 - Acceso a internet para consultar las tasas de cambio en tiempo real.
+- Una API key gratuita de [ExchangeRate-API](https://www.exchangerate-api.com).
+
+## Configuración
+
+La API key **no** está en el código. El programa la lee de la variable de entorno `EXCHANGE_RATE_API_KEY`:
+
+```bash
+# Linux / macOS
+export EXCHANGE_RATE_API_KEY=tu_api_key
+
+# Windows (PowerShell)
+$env:EXCHANGE_RATE_API_KEY="tu_api_key"
+```
+
+En IntelliJ IDEA: *Run → Edit Configurations → Environment variables*.
 
 ## Uso
 
@@ -23,8 +39,8 @@ A continuación se muestra un ejemplo con posibles entradas de usuario y respues
  **Ejecutar el programa:**
    - Abre una terminal o línea de comandos.
    - Navega hasta el directorio donde se encuentra el archivo Principal.java.
-   - Compila el archivo Principal.java utilizando el comando `javac Principal.java`.
-   - Ejecuta el programa compilado utilizando el comando `java Principal`.
+   - Compila con Gson en el classpath: `javac -cp gson-2.10.1.jar -d out src/*.java`
+   - Ejecuta: `java -cp out:gson-2.10.1.jar Principal` (en Windows usa `;` en lugar de `:`).
      
  **Iniciando el programa:**
 Luego de ejecutar el programa, se mostrará el siguiente menú, en el cual el usuario deberá escoger la opción a realizar digitándo el número correspondiente.<br>
